@@ -1,0 +1,37 @@
+{%- set ns = namespace(ids={}) -%}
+{%- for e in integration_entities('philips_tv_ir_remote') if e.startswith('button.') -%}
+{%- set ns.ids = dict(ns.ids, **{(state_attr(e, 'friendly_name') or '') : e}) -%}
+{%- endfor -%}
+{%- set rows = [
+['Power','Source','Mute'],['Volume up','Home','Channel up'],['Volume down','Info','Channel down'],
+['Back','Up','Exit'],['Left','OK','Right'],['Options','Down','Settings'],
+['1','2','3'],['4','5','6'],['7','8','9'],['Text','0','Subtitle'],
+['Rewind','Play','Fast forward'],['Stop','Pause','Record'],['Netflix','Smart TV','Guide'],
+['Red','Green','Yellow','Blue']] -%}
+{%- if not ns.ids -%}
+NO BUTTONS FOUND: the Philips TV IR Remote integration is not set up or not loaded.
+{%- else -%}
+type: vertical-stack
+cards:
+{%- for row in rows %}
+  - type: grid
+    columns: {{ row | count }}
+    square: false
+    cards:
+{%- for key in row %}
+{%- for name, e in ns.ids.items() if name == key or name.endswith(' ' ~ key) %}
+{%- if loop.first %}
+      - type: button
+        entity: {{ e }}
+        name: "{{ key }}"
+        icon_height: 28px
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: {{ e }}
+{%- endif %}
+{%- endfor %}
+{%- endfor %}
+{%- endfor %}
+{%- endif %}

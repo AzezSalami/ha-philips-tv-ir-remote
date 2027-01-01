@@ -1,0 +1,11 @@
+{
+  "domain": "philips_tv_ir_remote",
+  "name": "Philips TV IR Remote",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["infrared"],
+  "documentation": "https://www.home-assistant.io/integrations/infrared",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "version": "1.1.0"
+}

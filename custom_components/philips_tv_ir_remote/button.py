@@ -1,0 +1,35 @@
+"""Buttons for every key on the remote."""
+
+from homeassistant.components.button import ButtonEntity
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+
+from . import PhilipsTvConfigEntry
+from .const import KEYS, TvKey
+from .entity import PhilipsTvEntity
+
+PARALLEL_UPDATES = 1
+
+
+async def async_setup_entry(
+    hass: HomeAssistant,
+    entry: PhilipsTvConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
+) -> None:
+    """Create one button per key."""
+    async_add_entities(PhilipsTvButton(entry, key) for key in KEYS)
+
+
+class PhilipsTvButton(PhilipsTvEntity, ButtonEntity):
+    """A key on the remote."""
+
+    def __init__(self, entry: PhilipsTvConfigEntry, key: TvKey) -> None:
+        """Initialize the button."""
+        super().__init__(entry, key.key)
+        self._key_id = key.key
+        self._attr_name = key.name
+        self._attr_icon = key.icon
+
+    async def async_press(self) -> None:
+        """Send the key."""
+        await self._press(self._key_id)

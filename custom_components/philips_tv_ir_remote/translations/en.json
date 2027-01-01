@@ -1,0 +1,51 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "A Philips TV already uses this infrared emitter.",
+      "no_infrared_emitters": "No infrared emitter found. Set up an infrared device first."
+    },
+    "step": {
+      "user": {
+        "title": "Set up Philips TV",
+        "description": "Select the infrared emitter that points at your TV.",
+        "data": {
+          "infrared_entity_id": "Infrared emitter"
+        },
+        "data_description": {
+          "infrared_entity_id": "For the AUX-2, choose IR Transmitter."
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "invalid_address": "Enter a hexadecimal address: 00 to FF for RC-6, or 00 to 1F for RC-5.",
+      "invalid_code": "Enter a hexadecimal code: 00 to FF for RC-6, or 00 to 7F for RC-5."
+    },
+    "step": {
+      "init": {
+        "title": "Edit a button",
+        "description": "Choose the button whose code you want to change. A star marks the buttons you have already changed.",
+        "data": {
+          "key": "Button"
+        }
+      },
+      "code": {
+        "title": "Edit {button}",
+        "description": "The original code is {original}. To find a code, point your TV remote at an infrared receiver and read the command in its log.",
+        "data": {
+          "code": "Code",
+          "protocol": "Protocol",
+          "address": "Address",
+          "reset": "Reset to the original code"
+        },
+        "data_description": {
+          "code": "The command from the log, such as 0x76.",
+          "protocol": "The log shows RC6 or RC5.",
+          "address": "Usually 0x00 for a TV.",
+          "reset": "Ignores the fields above and restores the original."
+        }
+      }
+    }
+  }
+}
