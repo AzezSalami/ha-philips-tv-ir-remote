@@ -29,6 +29,8 @@ class PhilipsTvButton(PhilipsTvEntity, ButtonEntity):
         self._key_id = key.key
         self._attr_name = key.name
         self._attr_icon = key.icon
+        # Tells the remote card which key this is, even if the entity is renamed.
+        self._attr_translation_key = key.key
 
     async def async_press(self) -> None:
         """Send the key."""

@@ -9,7 +9,23 @@ Adds 47 buttons and a media player. Needs Home Assistant 2026.12 or newer.
 3. Go to Settings > Devices & services > Add integration > Philips TV IR Remote.
 4. Choose your infrared emitter.
 
-For a dashboard remote, paste `card-generator.txt` into Developer tools > Template, then copy the result into a Manual card.
+## Add the remote to a dashboard
+
+The integration includes a card that looks like a Philips remote, with every button on it.
+
+1. Edit your dashboard and choose **Add card**.
+2. Search for **Philips TV IR Remote** and add it.
+
+If the card is not in the list, reload the page (Ctrl+F5) or restart the Home Assistant app.
+Hold volume, channel or an arrow to repeat it. If you have more than one TV, choose the TV in the card settings.
+
+In YAML, both options can be left out:
+
+    type: custom:philips-tv-ir-remote-card
+    title: Living room
+    device_id: <device ID>
+
+If you prefer plain Home Assistant buttons, paste `card-generator.txt` into Developer tools > Template, then copy the result into a Manual card.
 
 ## Edit the code behind a button
 
@@ -25,3 +41,10 @@ To undo a change, open the same button and turn on **Reset to the original code*
 Add a line to `KEYS` in `custom_components/philips_tv_ir_remote/const.py`, then restart:
 
     TvKey("youtube", "YouTube", 0x79, "mdi:youtube"),
+
+The new button also appears at the bottom of the remote card.
+
+**Search** and **Multiview** are dimmed on the card because their codes are not known yet. Find them with an infrared receiver as described above, then add these lines with your codes in place of `0x00`. The card then turns them on in their own places.
+
+    TvKey("search", "Search", 0x00, "mdi:magnify"),
+    TvKey("multiview", "Multiview", 0x00, "mdi:picture-in-picture-bottom-right-outline"),

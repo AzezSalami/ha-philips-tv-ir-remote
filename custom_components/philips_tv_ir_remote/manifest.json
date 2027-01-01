@@ -3,9 +3,9 @@
   "name": "Philips TV IR Remote",
   "codeowners": [],
   "config_flow": true,
-  "dependencies": ["infrared"],
+  "dependencies": ["frontend", "http", "infrared"],
   "documentation": "https://www.home-assistant.io/integrations/infrared",
   "integration_type": "device",
   "iot_class": "assumed_state",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
