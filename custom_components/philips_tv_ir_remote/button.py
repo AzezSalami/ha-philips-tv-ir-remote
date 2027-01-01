@@ -5,7 +5,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import PhilipsTvConfigEntry
-from .const import KEYS, TvKey
+from .const import TvKey, get_keys
 from .entity import PhilipsTvEntity
 
 PARALLEL_UPDATES = 1
@@ -17,7 +17,9 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Create one button per key."""
-    async_add_entities(PhilipsTvButton(entry, key) for key in KEYS)
+    async_add_entities(
+        PhilipsTvButton(entry, key) for key in get_keys(entry.options).values()
+    )
 
 
 class PhilipsTvButton(PhilipsTvEntity, ButtonEntity):

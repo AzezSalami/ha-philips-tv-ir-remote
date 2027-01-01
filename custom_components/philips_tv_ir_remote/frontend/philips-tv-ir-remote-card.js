@@ -17,7 +17,8 @@ const REPEAT_GAP_MS = 150;
 //   icon or text: what is printed  cls: CSS classes
 //   caption: small print next to the key
 //   letters: small letters on a number key
-// A key without an entity is dimmed. It starts to work once const.py has that ID.
+// A key without an entity is dimmed. It starts to work once the
+// user adds a button with that name in the settings of the integration.
 const key = (id, label, icon, more) => ({ id, label, icon, ...more });
 const num = (n, letters) => ({
   id: `num_${n}`, label: String(n), text: String(n), letters,
@@ -301,7 +302,7 @@ class PhilipsTvIrRemoteCard extends HTMLElement {
       remote.append(row);
     }
 
-    // Keys that are not on the real remote, such as those the user added to const.py.
+    // Keys that are not on the real remote, such as those the user added.
     const extra = Object.keys(this._entities).filter((id) => !KNOWN_KEYS.has(id));
     if (extra.length) {
       const row = element("div", "three extra");

@@ -32,21 +32,19 @@ If you prefer plain Home Assistant buttons, paste `card-generator.txt` into Deve
 ## Edit the code behind a button
 
 1. Go to **Settings > Devices & services > Philips TV IR Remote** and open its settings (the gear icon).
-2. Choose a button, such as **Netflix**.
+2. Choose **Edit a button**, then a button such as **Netflix**.
 3. Enter the new code and submit. It works straight away, without a restart.
 
 To find a code, point your TV remote at an infrared receiver and read its log. For `Received RC6: mode=0x0, address=0x00, command=0x76`, the code is `0x76`, the protocol is RC-6 and the address is `0x00`. Only RC-6 mode 0 and RC-5 codes work.
 
 To undo a change, open the same button and turn on **Reset to the original code**. Updates keep your changes.
 
-## Add a button
-Add a line to `KEYS` in `custom_components/philips_tv_ir_remote/const.py`, then restart:
+## Add your own buttons
 
-    TvKey("youtube", "YouTube", 0x79, "mdi:youtube"),
+1. Go to **Settings > Devices & services > Philips TV IR Remote** and open its settings (the gear icon).
+2. Choose **Add a button**.
+3. Enter a name and the code, and submit. It works straight away, without a restart.
 
-The new button also appears at the bottom of the remote card.
+The new button also appears at the bottom of the remote card. Use the same menu to edit or remove it.
 
-**Search** and **Multiview** are dimmed on the card because their codes are not known yet. Find them with an infrared receiver as described above, then add these lines with your codes in place of `0x00`. The card then turns them on in their own places.
-
-    TvKey("search", "Search", 0x00, "mdi:magnify"),
-    TvKey("multiview", "Multiview", 0x00, "mdi:picture-in-picture-bottom-right-outline"),
+**Search** and **Multiview** are dimmed on the card because their codes are not known yet. Once you have found a code, add a button with exactly that name and the card turns it on in its own place.

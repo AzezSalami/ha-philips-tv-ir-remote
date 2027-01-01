@@ -8,7 +8,11 @@ CONF_INFRARED_ENTITY_ID = "infrared_entity_id"
 CONF_ADDRESS = "address"
 CONF_CODE = "code"
 CONF_CODES = "codes"
+CONF_CUSTOM_KEYS = "custom_keys"
+CONF_ICON = "icon"
 CONF_KEY = "key"
+CONF_KEYS = "keys"
+CONF_NAME = "name"
 CONF_PROTOCOL = "protocol"
 CONF_RESET = "reset"
 
@@ -27,7 +31,7 @@ class TvKey(NamedTuple):
     address: int = 0x00
 
 
-# To add a button, add a line here and restart Home Assistant.
+# The built-in buttons. Users add their own in the settings of the integration.
 KEYS: tuple[TvKey, ...] = (
     TvKey("power", "Power", 0x0C, "mdi:power"),
     TvKey("source", "Source", 0x38, "mdi:import"),
@@ -74,9 +78,10 @@ KEYS_BY_ID = {key.key: key for key in KEYS}
 
 
 def get_keys(options: Mapping[str, Any]) -> dict[str, TvKey]:
-    """Return all keys, with the codes that the user changed in the settings."""
+    """Return all keys, with the changes and additions from the settings."""
     changed = options.get(CONF_CODES, {})
+    custom = options.get(CONF_CUSTOM_KEYS, {})
     return {
         key_id: key._replace(**changed.get(key_id, {}))
         for key_id, key in KEYS_BY_ID.items()
-    }
+    } | {key_id: TvKey(key=key_id, **values) for key_id, values in custom.items()}

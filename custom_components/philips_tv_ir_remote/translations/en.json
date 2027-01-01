@@ -20,12 +20,61 @@
   "options": {
     "error": {
       "invalid_address": "Enter a hexadecimal address: 00 to FF for RC-6, or 00 to 1F for RC-5.",
-      "invalid_code": "Enter a hexadecimal code: 00 to FF for RC-6, or 00 to 7F for RC-5."
+      "invalid_code": "Enter a hexadecimal code: 00 to FF for RC-6, or 00 to 7F for RC-5.",
+      "invalid_name": "Enter a name.",
+      "name_exists": "A button with this name already exists."
     },
     "step": {
       "init": {
+        "title": "Buttons",
+        "menu_options": {
+          "add": "Add a button",
+          "edit": "Edit a button",
+          "remove": "Remove buttons you added"
+        }
+      },
+      "add": {
+        "title": "Add a button",
+        "description": "To find a code, point your TV remote at an infrared receiver and read the command in its log.",
+        "data": {
+          "name": "Name",
+          "code": "Code",
+          "protocol": "Protocol",
+          "address": "Address",
+          "icon": "Icon"
+        },
+        "data_description": {
+          "name": "Search and Multiview already have a place on the remote card. Other buttons appear at the bottom.",
+          "code": "The command from the log, such as 0x76.",
+          "protocol": "The log shows RC6 or RC5.",
+          "address": "Usually 0x00 for a TV."
+        }
+      },
+      "custom": {
+        "title": "Edit your button",
+        "data": {
+          "name": "Name",
+          "code": "Code",
+          "protocol": "Protocol",
+          "address": "Address",
+          "icon": "Icon"
+        },
+        "data_description": {
+          "code": "The command from the log, such as 0x76.",
+          "protocol": "The log shows RC6 or RC5.",
+          "address": "Usually 0x00 for a TV."
+        }
+      },
+      "remove": {
+        "title": "Remove buttons",
+        "description": "Only buttons that you added can be removed.",
+        "data": {
+          "keys": "Buttons to remove"
+        }
+      },
+      "edit": {
         "title": "Edit a button",
-        "description": "Choose the button whose code you want to change. A star marks the buttons you have already changed.",
+        "description": "Choose the button you want to change. A star marks the original buttons whose code you have changed.",
         "data": {
           "key": "Button"
         }
