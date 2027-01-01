@@ -79,15 +79,15 @@ const KNOWN_KEYS = new Set(
 );
 
 // The remote is 250 units wide. "12u" below means 12 units, so that the whole remote
-// shrinks evenly in a narrow column.
+// scales evenly with the card, up to the width of a dashboard section (500px).
 const STYLE = `
   :host { display: block; }
-  ha-card { padding: 16px 8px; }
+  ha-card { background: none; border: none; box-shadow: none; }
   .title { text-align: center; font-size: 1.2em; padding-bottom: 12px; color: var(--primary-text-color); }
   .message { padding: 8px; color: var(--primary-text-color); }
   .wrap { container-type: inline-size; }
   .remote {
-    --u: calc(min(100cqw, 250px) / 250);
+    --u: calc(min(100cqw, 500px) / 250);
     position: relative; box-sizing: border-box; width: 250u; margin: 0 auto; padding: 23u 20u 34u;
     border-radius: 42u 42u 52u 52u / 20u 20u 46u 46u;
     background:
@@ -221,11 +221,11 @@ class PhilipsTvIrRemoteCard extends HTMLElement {
   }
 
   getCardSize() {
-    return 16;
+    return 40;
   }
 
   getGridOptions() {
-    return { columns: 6, min_columns: 6, rows: "auto" };
+    return { columns: 12, min_columns: 4, rows: "auto" };
   }
 
   disconnectedCallback() {

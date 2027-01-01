@@ -19,6 +19,8 @@ The integration includes a card that looks like a Philips remote, with every but
 If the card is not in the list, reload the page (Ctrl+F5) or restart the Home Assistant app.
 Hold volume, channel or an arrow to repeat it. If you have more than one TV, choose the TV in the card settings.
 
+The remote is as wide as its section. To make it smaller, edit the card and lower the width on the **Layout** tab.
+
 In YAML, both options can be left out:
 
     type: custom:philips-tv-ir-remote-card
